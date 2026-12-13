@@ -47,7 +47,8 @@ def envoyer_notification(contact, message):
     if len(numero_propre) == 10:
         numero_propre = "225" + numero_propre
     texte_encode = urllib.parse.quote(message)
-    return f"https://wa.me{numero_propre}?text={texte_encode}"
+    base_url = "https:/" + "/wa.me/"
+    return f"{base_url}{numero_propre}?text={texte_encode}"
 
 # --- SYSTÈME DE CONNEXION EMPLOYÉ / DIRECTEUR ---
 if "role" not in st.session_state:
